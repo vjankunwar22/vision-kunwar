@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0945c" />
+      <stop offset="55%" stop-color="#cf8047" />
+      <stop offset="100%" stop-color="#97501f" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0a0a0a" />
+  <g transform="translate(8, 8)">
+    <path
+      d="M24 4c2 12.5 7.2 17.8 20 20-12.8 2.2-18 7.5-20 20-2-12.5-7.2-17.8-20-20 12.8-2.2 18-7.5 20-20Z"
+      fill="url(#copper)"
+    />
+  </g>
+</svg>
