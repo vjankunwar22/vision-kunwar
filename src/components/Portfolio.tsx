@@ -165,10 +165,10 @@ export function Portfolio() {
           </p>
         </div>
 
-        {/* Rotunda Carousel + Active Project Spotlight (equal width & height) */}
+        {/* Rotunda Carousel + Active Project Spotlight (exact equal width & locked height) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Left: Spinning Rotunda Carousel */}
-          <div className="relative flex flex-col rounded-[2rem] border border-[#e6e5e2] bg-[#f7f6f4] overflow-hidden min-h-[24rem] sm:min-h-[30rem] lg:min-h-[36rem]">
+          <div className="relative flex flex-col rounded-[2rem] border border-[#e6e5e2] bg-[#f7f6f4] overflow-hidden h-[24rem] sm:h-[30rem] lg:h-[38rem]">
             <RotundaCarousel
               items={rotundaItems}
               onActiveChange={handleActiveChange}
@@ -196,7 +196,7 @@ export function Portfolio() {
               wheel={false}
               grabCursor
               aria-label="Selected Work projects carousel"
-              className="flex-1 w-full min-h-[24rem] sm:min-h-[30rem] lg:min-h-full"
+              className="h-full w-full"
             />
 
             {/* Subtle interaction hint inside top-left */}
@@ -206,18 +206,25 @@ export function Portfolio() {
             </div>
           </div>
 
-          {/* Right: Active Project Spotlight Card (matches left carousel size) */}
-          <article className="flex flex-col justify-between rounded-[2rem] bg-[#0a0a0a] p-5 sm:p-6 text-white shadow-2xl ring-1 ring-white/10 min-h-[24rem] sm:min-h-[30rem] lg:min-h-[36rem]">
+          {/* Right: Active Project Spotlight Card (locked to exact same height as carousel) */}
+          <article className="flex flex-col justify-between rounded-[2rem] bg-[#0a0a0a] p-5 sm:p-6 text-white shadow-2xl ring-1 ring-white/10 lg:h-[38rem]">
             <div>
-              {/* Crisp 16:9 Live Preview */}
+              {/* Crisp 16:9 Live Previews (pre-mounted crossfade — zero flash when switching) */}
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.15rem] bg-[#161616] ring-1 ring-white/10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  key={activeProject.image}
-                  src={activeProject.image}
-                  alt={`${activeProject.title} website preview`}
-                  className="h-full w-full object-cover object-top transition-opacity duration-300"
-                />
+                {projects.map((p, idx) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={p.title}
+                    src={p.image}
+                    alt={`${p.title} website preview`}
+                    aria-hidden={idx !== activeIndex}
+                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                      idx === activeIndex
+                        ? "opacity-100"
+                        : "opacity-0 pointer-events-none"
+                    }`}
+                  />
+                ))}
               </div>
 
               {/* Project Info */}
@@ -233,7 +240,7 @@ export function Portfolio() {
                   {activeProject.title}
                 </h3>
 
-                <p className="mt-2 text-sm text-white/65 leading-relaxed">
+                <p className="mt-2 text-sm text-white/65 leading-relaxed line-clamp-3 min-h-[3.9rem]">
                   {activeProject.description}
                 </p>
 
@@ -251,24 +258,26 @@ export function Portfolio() {
               </div>
             </div>
 
-            {/* Live Link CTA or Internal Badge */}
+            {/* Live Link CTA or Internal Badge (locked h-12 so switching projects never shifts layout) */}
             <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              {activeProject.href ? (
-                <PillButton
-                  variant="light"
-                  arrow="up-right"
-                  href={activeProject.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit {activeProject.domainLabel}
-                </PillButton>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/70">
-                  <span className="w-2 h-2 rounded-full bg-[#cf8047]" />
-                  Internal Enterprise Platform
-                </span>
-              )}
+              <div className="h-12 flex items-center">
+                {activeProject.href ? (
+                  <PillButton
+                    variant="light"
+                    arrow="up-right"
+                    href={activeProject.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit {activeProject.domainLabel}
+                  </PillButton>
+                ) : (
+                  <span className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-medium text-white/75">
+                    <span className="w-2 h-2 rounded-full bg-[#cf8047]" />
+                    Internal Enterprise Platform
+                  </span>
+                )}
+              </div>
             </div>
           </article>
         </div>
