@@ -27,7 +27,7 @@ const projects: Project[] = [
     description:
       "Enterprise Student Information System cutting manual academic-admin workload across enrollment, grading, and admissions with type-safe tRPC APIs.",
     tags: ["TypeScript", "React", "Node.js", "tRPC", "PostgreSQL", "Prisma"],
-    image: "/images/projects/british-college-sis.jpg",
+    image: "/images/projects/british-college-sis.png",
   },
   {
     title: "Standalone CRM Platform",
@@ -36,7 +36,7 @@ const projects: Project[] = [
     description:
       "Organization-wide CRM covering customer workflows, RBAC, automated notifications, payment gateways, dynamic page builders, and admin management.",
     tags: ["Node.js", "React", "RBAC", "PostgreSQL", "Prisma ORM"],
-    image: "/images/projects/enterprise-crm.jpg",
+    image: "/images/projects/enterprise-crm.png",
   },
   {
     title: "HIDCL Official Website",
