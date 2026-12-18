@@ -12,19 +12,20 @@ interface HeroProps {
 }
 
 const carouselItems = [
-  { caption: "Full Stack Engineering", title: "Scalable monorepo & APIs." },
-  { caption: "Modern Frontend", title: "React, Next.js & Tailwind." },
-  { caption: "Backend & Systems", title: "Node.js, PostgreSQL & Prisma." },
+  { caption: "Full Stack Engineering", title: "TypeScript, React, Next.js & Node." },
+  { caption: "Type-Safe Backends", title: "tRPC, REST APIs, Prisma & Postgres." },
+  { caption: "Auth & Modular Systems", title: "JWT, RBAC, Monorepos & CI/CD." },
 ];
 
 const partners = [
   "E-works",
-  "British College",
+  "The British College",
   "TechAxis",
+  "Himalayan IT",
   "HIDCL",
+  "e-booking.com",
   "JobAxle",
-  "e-booking",
-  "Leeds Beckett",
+  "RemotelyLearn",
 ];
 
 export function Hero({ ready, onOpenContact }: HeroProps) {
@@ -32,7 +33,7 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
 
-  // LiquidReveal Canvas Effect
+  // LiquidReveal Canvas Effect (full-bleed desktop hero)
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -94,6 +95,8 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
     function updateSize() {
       if (!container || !canvas) return;
       const rect = container.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.round(rect.width * dpr);
       height = Math.round(rect.height * dpr);
@@ -121,7 +124,7 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
     let animId: number;
 
     function onPointerMove(e: PointerEvent) {
-      if (!container) return;
+      if (!container || window.innerWidth < 1024) return;
       const rect = container.getBoundingClientRect();
       const clientX = e.clientX - rect.left;
       const clientY = e.clientY - rect.top;
@@ -251,15 +254,15 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
     <section
       id="home"
       ref={containerRef}
-      className="relative isolate overflow-hidden rounded-b-[2rem] bg-[#c9c9c9]"
+      className="relative isolate overflow-hidden rounded-b-[2rem] border-b border-[#e6e5e2] lg:border-b-0 bg-white lg:bg-[#c9c9c9]"
     >
-      {/* A) LiquidReveal full-bleed background */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
+      {/* A) Desktop-only LiquidReveal full-bleed background (exact original desktop look) */}
+      <div className="hidden lg:block absolute inset-0 z-0 select-none pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/vision-mono-white.jpg"
           alt="Vision Kunwar"
-          className="absolute inset-0 w-full h-full object-cover object-[75%_center] sm:object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <canvas
           ref={canvasRef}
@@ -268,12 +271,13 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
         />
       </div>
 
-      {/* B) Legibility vignette */}
-      <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-white/35 via-transparent to-white/35" />
+      {/* B) Desktop-only legibility vignette */}
+      <div className="hidden lg:block absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-white/35 via-transparent to-white/35" />
 
-      {/* C) Brand watermark */}
+      {/* C) Desktop-only brand watermark */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-28 z-[1] text-center select-none text-watermark text-white/40 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        aria-hidden="true"
+        className={`hidden lg:block pointer-events-none absolute inset-x-0 bottom-28 z-[1] text-center select-none text-watermark text-white/40 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           ready ? "opacity-40 translate-y-0" : "opacity-0 translate-y-5"
         }`}
         style={{ transitionDelay: ready ? "300ms" : "0ms" }}
@@ -282,9 +286,9 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
       </div>
 
       {/* D) Content grid */}
-      <div className="shell relative z-20 flex flex-col gap-8 pt-28 pb-20 px-5 sm:px-8 lg:grid lg:min-h-[100lvh] lg:grid-cols-12 lg:gap-10 lg:pt-36 lg:pb-28 lg:items-center">
+      <div className="shell relative z-20 flex flex-col gap-7 pt-24 pb-12 px-5 sm:px-8 sm:pt-28 lg:grid lg:min-h-[100lvh] lg:grid-cols-12 lg:gap-10 lg:pt-36 lg:pb-28 lg:items-center">
         {/* Left column */}
-        <div className="lg:col-span-7 flex flex-col gap-7">
+        <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-7">
           {/* Eyebrow */}
           <div
             className={`transition-all duration-700 ease-out ${
@@ -296,7 +300,7 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
           </div>
 
           {/* H1 line reveal */}
-          <h1 className="max-w-[18ch] text-4xl sm:text-5xl md:text-6xl font-semibold leading-[0.98] tracking-[-0.02em] text-[#111111]">
+          <h1 className="max-w-[18ch] text-[2.35rem] sm:text-5xl md:text-6xl font-semibold leading-[0.98] tracking-[-0.02em] text-[#111111]">
             <span className="reveal-line-clip">
               <span
                 className={`reveal-line-inner ${ready ? "active" : ""}`}
@@ -325,18 +329,18 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
 
           {/* Rating row */}
           <div
-            className={`flex items-center gap-3 transition-all duration-700 ease-out ${
+            className={`flex flex-wrap items-center gap-2.5 sm:gap-3 transition-all duration-700 ease-out ${
               ready ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
             }`}
             style={{ transitionDelay: ready ? "650ms" : "0ms" }}
           >
-            <div className="flex items-center gap-1 text-[#b15f2c]">
+            <div className="flex items-center gap-1 text-[#b15f2c] shrink-0">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-current" />
               ))}
             </div>
-            <span className="text-sm font-medium text-[#111111]/70">
-              2+ years production experience • SaaS & Enterprise
+            <span className="text-xs sm:text-sm font-medium text-[#111111]/70">
+              4+ years production experience • SaaS &amp; Enterprise
             </span>
           </div>
 
@@ -357,6 +361,7 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
             <PillButton
               variant="outline"
               arrow="none"
+              className="bg-white/75 backdrop-blur-sm lg:bg-transparent lg:backdrop-blur-none"
               onClick={() => scrollToId("works")}
             >
               View Work
@@ -364,11 +369,21 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
           </div>
         </div>
 
+        {/* Mobile / Tablet dedicated portrait frame (keeps face unobstructed on small screens) */}
+        <div className="block lg:hidden relative w-full max-w-[26rem] sm:max-w-[30rem] mx-auto aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-white border border-[#e6e5e2]/80">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/vision-mono-white.jpg"
+            alt="Vision Kunwar"
+            className="w-full h-full object-contain object-bottom"
+          />
+        </div>
+
         {/* Right column */}
-        <div className="lg:col-span-5 flex flex-col items-start lg:items-end gap-8">
+        <div className="lg:col-span-5 flex flex-col items-start lg:items-end gap-6 lg:gap-8">
           {/* HeroCard Carousel */}
           <div
-            className={`w-full max-w-[24rem] lg:max-w-[19rem] rounded-[1.25rem] bg-white/70 p-2 shadow-sm ring-1 ring-[#e6e5e2]/70 backdrop-blur-xl transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`w-full max-w-[24rem] lg:max-w-[19rem] rounded-[1.25rem] bg-white/80 lg:bg-white/70 p-2 shadow-sm ring-1 ring-[#e6e5e2]/80 backdrop-blur-xl transition-all duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               ready
                 ? "opacity-100 translate-y-0 scale-100"
                 : "opacity-0 translate-y-4 scale-96"
@@ -381,17 +396,17 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
               title="Click to next"
             >
               {/* Left icon tile */}
-              <div className="aspect-square w-24 rounded-[0.875rem] bg-[#0a0a0a] text-white flex items-center justify-center shrink-0">
-                <LogoMark className="w-8 h-8 text-[#cf8047] transition-transform duration-300 group-hover:scale-110" />
+              <div className="aspect-square w-20 sm:w-24 rounded-[0.875rem] bg-[#0a0a0a] text-white flex items-center justify-center shrink-0">
+                <LogoMark className="w-7 h-7 sm:w-8 sm:h-8 text-[#cf8047] transition-transform duration-300 group-hover:scale-110" />
               </div>
 
               {/* Right content panel */}
-              <div className="flex-1 rounded-[0.875rem] bg-[#f1f0ee]/70 p-3 flex flex-col justify-between">
+              <div className="flex-1 min-w-0 rounded-[0.875rem] bg-[#f1f0ee]/70 p-3 flex flex-col justify-between">
                 <div className="relative min-h-[3.25rem]">
                   <span className="text-[0.65rem] font-medium uppercase tracking-wider text-[#111111]/45 block">
                     {currentItem.caption}
                   </span>
-                  <h4 className="max-w-[10rem] text-sm font-semibold leading-[1.35] text-[#111111] mt-0.5">
+                  <h4 className="max-w-[11rem] text-sm font-semibold leading-[1.35] text-[#111111] mt-0.5">
                     {currentItem.title}
                   </h4>
                 </div>
@@ -413,6 +428,7 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
 
                   <div className="flex items-center gap-1.5">
                     <button
+                      type="button"
                       onClick={prevCarousel}
                       aria-label="Previous item"
                       className="w-7 h-7 rounded-full bg-white text-[#111111]/70 ring-1 ring-[#e6e5e2] flex items-center justify-center hover:text-[#111111] transition-colors"
@@ -420,6 +436,7 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
                       <ArrowRight className="w-3.5 h-3.5 rotate-180" />
                     </button>
                     <button
+                      type="button"
                       onClick={nextCarousel}
                       aria-label="Next item"
                       className="w-7 h-7 rounded-full bg-white text-[#111111]/70 ring-1 ring-[#e6e5e2] flex items-center justify-center hover:text-[#111111] transition-colors"
@@ -432,24 +449,24 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
             </div>
           </div>
 
-          {/* Partners */}
+          {/* Partners / Shipped Across Pills */}
           <div
-            className={`w-full max-w-[24rem] lg:max-w-[19rem] transition-all duration-700 ease-out ${
+            className={`w-full max-w-[26rem] lg:max-w-[20rem] transition-all duration-700 ease-out ${
               ready ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3.5"
             }`}
             style={{ transitionDelay: ready ? "550ms" : "0ms" }}
           >
-            <div className="mb-3 text-xs font-medium text-[#111111]/45 text-left lg:text-right">
-              Trusted by
+            <div className="mb-2.5 text-xs font-medium text-[#111111]/55 text-left lg:text-right">
+              Shipped across
             </div>
-            <div className="grid grid-cols-4 gap-x-4 gap-y-3">
+            <div className="flex flex-wrap gap-1.5 lg:justify-end">
               {partners.map((partner) => (
                 <div
                   key={partner}
-                  className="flex items-center gap-1.5 text-xs text-[#111111]/70 transition-all duration-300 hover:text-[#111111] hover:-translate-y-0.5 cursor-default"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e5e2] bg-white/80 backdrop-blur-md px-2.5 py-1 text-xs text-[#111111]/80 transition-all duration-300 hover:border-[#111111]/25 hover:text-[#111111] hover:-translate-y-0.5 cursor-default"
                 >
-                  <CircleDot className="w-3.5 h-3.5 text-[#111111]/40 shrink-0" />
-                  <span className="font-medium truncate">{partner}</span>
+                  <CircleDot className="w-3 h-3 text-[#b15f2c]/80 shrink-0" />
+                  <span className="font-medium whitespace-nowrap">{partner}</span>
                 </div>
               ))}
             </div>
@@ -459,18 +476,21 @@ export function Hero({ ready, onOpenContact }: HeroProps) {
 
       {/* E) Bottom status bar */}
       <div
-        className={`border-t border-[#111111]/10 py-5 px-5 sm:px-8 transition-opacity duration-700 ${
+        className={`relative z-20 border-t border-[#111111]/10 py-4 sm:py-5 px-5 sm:px-8 transition-opacity duration-700 ${
           ready ? "opacity-100" : "opacity-0"
         }`}
         style={{ transitionDelay: ready ? "900ms" : "0ms" }}
       >
-        <div className="shell flex items-center justify-between gap-3 text-xs font-medium uppercase tracking-wider text-[#111111]/60">
+        <div className="shell flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[0.7rem] sm:text-xs font-medium uppercase tracking-wider text-[#111111]/60">
           <div>Based in Kathmandu, Nepal</div>
-          <div className="hidden sm:block">Remote-first, worldwide</div>
-          <div className="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => scrollToId("about")}
+            className="inline-flex items-center gap-1.5 hover:text-[#111111] transition-colors"
+          >
             <span>Scroll to explore</span>
             <span>↓</span>
-          </div>
+          </button>
         </div>
       </div>
     </section>

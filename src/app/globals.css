@@ -179,24 +179,12 @@
 
 /* Watermark typography */
 .text-watermark {
-  font-size: 13rem;
-  line-height: 1;
+  font-size: clamp(3.75rem, 15vw, 13rem);
+  line-height: 0.95;
   font-weight: 700;
   letter-spacing: -0.04em;
   user-select: none;
   pointer-events: none;
-}
-
-@media (max-width: 1024px) {
-  .text-watermark {
-    font-size: 9rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .text-watermark {
-    font-size: 5.5rem;
-  }
 }
 
 /* Line reveal clip wrappers */

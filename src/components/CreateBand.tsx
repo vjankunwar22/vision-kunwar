@@ -28,7 +28,7 @@ export function CreateBand() {
   const items = [
     {
       type: "text",
-      content: "We",
+      content: "Design",
       style: "bg-[#f1f0ee] text-[#111111]",
     },
     {
@@ -43,8 +43,8 @@ export function CreateBand() {
     },
     {
       type: "text",
-      content: "Better",
-      style: "bg-[#f1f0ee]/60 text-[#111111]/35",
+      content: "Scale",
+      style: "bg-[#f1f0ee]/60 text-[#111111]/45",
     },
   ];
 

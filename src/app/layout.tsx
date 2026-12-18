@@ -12,7 +12,7 @@ const onest = Onest({
 export const metadata: Metadata = {
   title: "Vision Kunwar — Full Stack Software Engineer",
   description:
-    "Full Stack Software Engineer with 2+ years of production experience delivering enterprise web applications and SaaS platforms using TypeScript, Next.js, Node.js, and PostgreSQL.",
+    "Full Stack Software Engineer with 4+ years of continuous, production experience delivering enterprise web applications and SaaS platforms using TypeScript, Node.js, React, Next.js, PostgreSQL, Prisma ORM, REST APIs, and tRPC.",
 };
 
 export const viewport: Viewport = {

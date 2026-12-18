@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { CreateBand } from "@/components/CreateBand";
 import { Portfolio } from "@/components/Portfolio";
+import { Experience } from "@/components/Experience";
 import { Services } from "@/components/Services";
 import { Stats } from "@/components/Stats";
 import { Footer } from "@/components/Footer";
@@ -55,12 +56,13 @@ export default function Home() {
         onOpenContact={handleOpenContact}
       />
 
-      {/* 3. Main Sections in DOM order: Hero -> About -> CreateBand -> Portfolio -> Services -> Stats */}
+      {/* 3. Main Sections in DOM order: Hero -> About -> CreateBand -> Portfolio -> Experience -> Services -> Stats */}
       <main id="main">
         <Hero ready={ready} onOpenContact={handleOpenContact} />
         <About />
         <CreateBand />
         <Portfolio />
+        <Experience />
         <Services />
         <Stats />
       </main>

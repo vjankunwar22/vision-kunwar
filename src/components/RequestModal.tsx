@@ -163,7 +163,7 @@ export function RequestModal({ isOpen, onClose }: RequestModalProps) {
 
                   <div className="mt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <span className="text-xs text-[#111111]/45">
-                      We reply within one business day.
+                      Vision replies within one business day.
                     </span>
 
                     <PillButton

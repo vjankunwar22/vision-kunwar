@@ -113,6 +113,14 @@ export function Footer({ onOpenContact }: FooterProps) {
               </li>
               <li>
                 <button
+                  onClick={() => scrollToId("experience")}
+                  className="animated-link text-left"
+                >
+                  Experience &amp; Education
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={onOpenContact}
                   className="animated-link text-left"
                 >
@@ -211,7 +219,7 @@ export function Footer({ onOpenContact }: FooterProps) {
 
         {/* Legal Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/45">
-          <div>© 2025 Vision Kunwar. All rights reserved.</div>
+          <div>© 2026 Vision Kunwar. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <a href="#about" className="animated-link-legal">
               Kathmandu, Nepal

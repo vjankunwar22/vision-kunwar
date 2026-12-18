@@ -10,10 +10,10 @@ interface StatItem {
 }
 
 const statsData: StatItem[] = [
-  { target: 2, suffix: "+", label: "Years of production craft" },
-  { target: 100, suffix: "%", label: "Type-safe API & code coverage" },
-  { target: 6, suffix: "+", label: "Enterprise platforms shipped" },
-  { target: 18, suffix: "+", label: "Core technologies mastered" },
+  { target: 4, suffix: "+", label: "Years of continuous production experience" },
+  { target: 7, suffix: "+", label: "Production platforms shipped" },
+  { target: 3, suffix: "", label: "Engineering teams & companies" },
+  { target: 20, suffix: "+", label: "Core technologies in production" },
 ];
 
 export function Stats() {

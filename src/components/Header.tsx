@@ -53,7 +53,7 @@ export function Header({ ready, onOpenMenu, onOpenContact }: HeaderProps) {
 
         {/* Center: Primary Nav (desktop) */}
         <nav className="hidden lg:flex items-center">
-          <ul className="flex items-center gap-8 text-sm font-medium text-[#111111]">
+          <ul className="flex items-center gap-5 xl:gap-8 text-sm font-medium text-[#111111]">
             <li>
               <button
                 onClick={() => scrollToId("home")}
@@ -82,7 +82,7 @@ export function Header({ ready, onOpenMenu, onOpenContact }: HeaderProps) {
             </li>
             <li>
               <button
-                onClick={() => scrollToId("works")}
+                onClick={() => scrollToId("experience")}
                 className="opacity-80 hover:opacity-100 hover-lift"
               >
                 Experience
@@ -110,7 +110,7 @@ export function Header({ ready, onOpenMenu, onOpenContact }: HeaderProps) {
         {/* Right: Clock chip + Menu button */}
         <div className="flex items-center gap-3">
           {/* Clock Chip */}
-          <div className="hidden md:flex items-center border border-[#e6e5e2]/80 bg-white/40 backdrop-blur-md rounded-[0.875rem] py-2 px-3 gap-3 text-xs text-[#111111]/70">
+          <div className="hidden md:flex lg:hidden xl:flex items-center border border-[#e6e5e2]/80 bg-white/75 backdrop-blur-md rounded-[0.875rem] py-2 px-3 gap-3 text-xs text-[#111111]/70">
             <span className="text-[#111111]/45">Local time</span>
             <span className="min-w-[3.5rem] tabular-nums font-medium text-[#111111]">
               {timeStr}

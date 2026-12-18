@@ -29,26 +29,38 @@ export function About() {
   }, []);
 
   const statementPart1 = [
-    "I",
-    "partner",
+    "Full",
+    "Stack",
+    "Software",
+    "Engineer",
     "with",
-    "ambitious",
-    "teams",
-    "to",
-    "engineer",
+    "4+",
+    "years",
+    "owning",
+    "enterprise",
+    "web",
+    "applications",
+    "and",
+    "SaaS",
+    "platforms",
   ];
   const statementPart2 = [
-    "type-safe",
-    "web",
-    "applications,",
+    "end-to-end",
+    "—",
+    "from",
+    "PostgreSQL",
+    "schema",
+    "design,",
+    "authentication,",
+    "and",
+    "RBAC",
+    "through",
     "modular",
     "backend",
-    "services,",
+    "architecture",
     "and",
-    "scalable",
-    "architectures",
-    "that",
-    "last.",
+    "production",
+    "deployment.",
   ];
 
   return (
@@ -71,8 +83,8 @@ export function About() {
             }`}
           >
             <Globe className="w-6 h-6 text-[#111111] shrink-0" />
-            <span className="max-w-[16rem] leading-relaxed">
-              Full Stack Engineer based in Kathmandu, Nepal — building for teams across every time zone.
+            <span className="max-w-[18rem] leading-relaxed">
+              Based in Kathmandu, Nepal — building across education, recruitment, CRM, booking, and e-learning platforms.
             </span>
           </div>
         </div>

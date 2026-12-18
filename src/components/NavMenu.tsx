@@ -14,9 +14,9 @@ interface NavMenuProps {
 const navLinks = [
   { label: "Home", href: "home" },
   { label: "About", href: "about" },
-  { label: "Experience", href: "works" },
-  { label: "Services", href: "services" },
-  { label: "Stats", href: "stats" },
+  { label: "Work", href: "works" },
+  { label: "Experience", href: "experience" },
+  { label: "Skills", href: "services" },
   { label: "Contact", href: "contact" },
 ];
 
