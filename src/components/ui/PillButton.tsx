@@ -5,6 +5,8 @@ interface PillButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> 
   variant?: "dark" | "light" | "outline";
   arrow?: "right" | "up-right" | "none";
   href?: string;
+  target?: string;
+  rel?: string;
   children: React.ReactNode;
   className?: string;
 }
@@ -13,6 +15,8 @@ export function PillButton({
   variant = "dark",
   arrow = "none",
   href,
+  target,
+  rel,
   children,
   className = "",
   onClick,
@@ -56,8 +60,10 @@ export function PillButton({
     return (
       <a
         href={href}
+        target={target}
+        rel={rel}
         className={`${baseClasses} ${variantClasses} ${paddingClasses} ${className}`}
-        onClick={onClick as any}
+        onClick={onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}
       >
         {content}
       </a>

@@ -1,71 +1,97 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Eyebrow } from "./ui/Eyebrow";
-import { LogoMark, ArrowUpRight } from "./Icons";
+import { PillButton } from "./ui/PillButton";
+import {
+  RotundaCarousel,
+  type RotundaCarouselItem,
+} from "./ui/RotundaCarousel";
 
 interface Project {
   title: string;
+  shortLabel: string;
   category: string;
-  year: string;
   description: string;
   tags: string[];
+  image: string;
+  href?: string;
+  domainLabel?: string;
 }
 
 const projects: Project[] = [
   {
     title: "The British College SIS",
-    category: "Enterprise Monorepo • E-works",
-    year: "2025–2026",
+    shortLabel: "British College SIS",
+    category: "E-works • Enterprise Monorepo",
     description:
       "Enterprise Student Information System cutting manual academic-admin workload across enrollment, grading, and admissions with type-safe tRPC APIs.",
     tags: ["TypeScript", "React", "Node.js", "tRPC", "PostgreSQL", "Prisma"],
+    image: "/images/projects/british-college-sis.jpg",
   },
   {
     title: "Standalone CRM Platform",
-    category: "SaaS & Operations • E-works",
-    year: "2025–2026",
+    shortLabel: "Enterprise CRM",
+    category: "E-works • Multi-Tenant SaaS",
     description:
       "Organization-wide CRM covering customer workflows, RBAC, automated notifications, payment gateways, dynamic page builders, and admin management.",
     tags: ["Node.js", "React", "RBAC", "PostgreSQL", "Prisma ORM"],
+    image: "/images/projects/enterprise-crm.jpg",
   },
   {
     title: "HIDCL Official Website",
-    category: "Full Stack • Independent Project",
-    year: "Production",
+    shortLabel: "HIDCL",
+    category: "Independent • Full Stack",
     description:
-      "Delivered the official website for Hydroelectricity Investment and Development Company Limited as an independent side project covering frontend and backend.",
+      "Official web portal for Hydroelectricity Investment and Development Company Limited delivered end-to-end across frontend and backend.",
     tags: ["Full Stack", "React", "Next.js", "Node.js", "Responsive UI"],
+    image: "/images/projects/hidcl-live.png",
+    href: "https://hidcl.org.np",
+    domainLabel: "hidcl.org.np",
   },
   {
-    title: "e-booking.com",
-    category: "Travel & Booking • TechAxis",
-    year: "2024–2025",
+    title: "eBooking Nepal",
+    shortLabel: "eBooking Nepal",
+    category: "TechAxis • Travel & Booking",
     description:
-      "Full-stack hotel and travel booking platform with real-time search, reservation workflows, and management dashboards.",
+      "Full-stack hotel and travel booking platform with real-time search, reservation workflows, and property management dashboards.",
     tags: ["TypeScript", "React", "Node.js", "REST APIs", "PostgreSQL"],
+    image: "/images/projects/ebooking-live.png",
+    href: "https://ebookingnepal.com",
+    domainLabel: "ebookingnepal.com",
   },
   {
     title: "JobAxle Platform",
-    category: "Recruitment Engine • TechAxis",
-    year: "2024–2025",
+    shortLabel: "JobAxle",
+    category: "TechAxis • Recruitment",
     description:
-      "Recruitment platform connecting employers with job seekers, featuring job posting, candidate management, and end-to-end hiring workflows.",
+      "Recruitment platform connecting employers with job seekers through job postings, candidate tracking, and end-to-end hiring workflows.",
     tags: ["TypeScript", "React", "tRPC", "PostgreSQL", "JWT & RBAC"],
+    image: "/images/projects/jobaxle-live.png",
+    href: "https://jobaxle.com",
+    domainLabel: "jobaxle.com",
   },
   {
-    title: "RemotelyLearn & Everest Edu",
-    category: "E-Learning • TechAxis",
-    year: "2024–2025",
+    title: "Everest Edu Academy",
+    shortLabel: "Everest Edu",
+    category: "TechAxis • E-Learning",
     description:
-      "Digital learning platforms powering course enrollment and structured content-delivery systems for students and educators.",
+      "Digital learning platform powering course enrollment, tutoring bookings, and structured content delivery for students and educators.",
     tags: ["React", "Node.js", "Prisma ORM", "PostgreSQL", "REST APIs"],
+    image: "/images/projects/everestedu-live.png",
+    href: "https://everesteduacademy.ca",
+    domainLabel: "everesteduacademy.ca",
   },
 ];
 
 export function Portfolio() {
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [seekRequest, setSeekRequest] = useState<{
+    index: number;
+    seq: number;
+  } | null>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -85,11 +111,34 @@ export function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
+  const rotundaItems: RotundaCarouselItem[] = useMemo(
+    () =>
+      projects.map((p) => ({
+        src: p.image,
+        alt: p.title,
+        label: p.shortLabel,
+        href: p.href,
+        target: p.href ? "_blank" : undefined,
+      })),
+    []
+  );
+
+  const handleActiveChange = useCallback((idx: number) => {
+    setActiveIndex(idx);
+  }, []);
+
+  const handleSelectProject = (idx: number) => {
+    setActiveIndex(idx);
+    setSeekRequest((prev) => ({ index: idx, seq: (prev?.seq ?? 0) + 1 }));
+  };
+
+  const activeProject = projects[activeIndex] ?? projects[0];
+
   return (
     <section id="works" ref={sectionRef} className="bg-white">
       <div className="shell py-16 pb-20 px-5 sm:px-8 lg:py-24 lg:pb-28">
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
           <div
             className={`transition-all duration-700 ease-out ${
               inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
@@ -110,62 +159,147 @@ export function Portfolio() {
               </span>
             </span>
           </h2>
+
+          <p className="mt-3 text-sm text-[#111111]/55 max-w-[34rem]">
+            Drag the ring to explore projects, hover any tile to inspect, or click a live site to open it.
+          </p>
         </div>
 
-        {/* 6 Cards Grid */}
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
-            <li
-              key={project.title}
-              className={`transition-all duration-800 ease-[cubic-bezier(0.18,1,0.26,1)] ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-              }`}
-              style={{
-                transitionDelay: inView ? `${i * 80}ms` : "0ms",
-              }}
-            >
-              <article className="group relative flex flex-col justify-between min-h-[22rem] sm:min-h-[25rem] overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-6 sm:p-8 text-white ring-1 ring-white/5 shadow-2xl transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:scale-[1.012]">
-                {/* Top meta row */}
-                <div className="relative z-10 flex items-center justify-between gap-3 text-xs uppercase tracking-wider text-white/50">
-                  <span>
-                    {project.category} — {project.year}
+        {/* Rotunda Carousel + Active Project Spotlight (equal width & height) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {/* Left: Spinning Rotunda Carousel */}
+          <div className="relative flex flex-col rounded-[2rem] border border-[#e6e5e2] bg-[#f7f6f4] overflow-hidden min-h-[24rem] sm:min-h-[30rem] lg:min-h-[36rem]">
+            <RotundaCarousel
+              items={rotundaItems}
+              onActiveChange={handleActiveChange}
+              seekRequest={seekRequest}
+              radius={205}
+              maxSize={186}
+              minSize={80}
+              taper={1.35}
+              focusAngle={180}
+              minOpacity={0.62}
+              cornerRadius={18}
+              objectFit="cover"
+              orientation="upright"
+              shadow
+              minItems={6}
+              autoSpin
+              speed={8}
+              direction="clockwise"
+              pauseOnHover
+              hoverScale={1.16}
+              glide={0.94}
+              smoothing={0.25}
+              draggable
+              dragSensitivity={1}
+              wheel={false}
+              grabCursor
+              aria-label="Selected Work projects carousel"
+              className="flex-1 w-full min-h-[24rem] sm:min-h-[30rem] lg:min-h-full"
+            />
+
+            {/* Subtle interaction hint inside top-left */}
+            <div className="pointer-events-none absolute left-5 top-5 hidden sm:inline-flex items-center gap-2 rounded-full border border-[#e6e5e2] bg-white/80 backdrop-blur-md px-3 py-1 text-[0.7rem] font-medium text-[#111111]/65">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#b15f2c]" />
+              <span>Drag to spin</span>
+            </div>
+          </div>
+
+          {/* Right: Active Project Spotlight Card (matches left carousel size) */}
+          <article className="flex flex-col justify-between rounded-[2rem] bg-[#0a0a0a] p-5 sm:p-6 text-white shadow-2xl ring-1 ring-white/10 min-h-[24rem] sm:min-h-[30rem] lg:min-h-[36rem]">
+            <div>
+              {/* Crisp 16:9 Live Preview */}
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.15rem] bg-[#161616] ring-1 ring-white/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  key={activeProject.image}
+                  src={activeProject.image}
+                  alt={`${activeProject.title} website preview`}
+                  className="h-full w-full object-cover object-top transition-opacity duration-300"
+                />
+              </div>
+
+              {/* Project Info */}
+              <div className="mt-5">
+                <div className="flex items-center justify-between gap-3 text-[0.7rem] font-medium uppercase tracking-wider text-[#cf8047]">
+                  <span>{activeProject.category}</span>
+                  <span className="font-mono text-white/40 shrink-0">
+                    0{activeIndex + 1} / 0{projects.length}
                   </span>
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-white/10 ring-1 ring-white/15 flex items-center justify-center text-white transition-transform duration-300 group-hover:rotate-45 group-hover:scale-108">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
                 </div>
 
-                {/* Centered watermark */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-15">
-                  <div className="flex items-start text-white">
-                    <LogoMark className="w-20 h-20 fill-current" />
-                  </div>
-                </div>
+                <h3 className="mt-1.5 text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-white">
+                  {activeProject.title}
+                </h3>
 
-                {/* Bottom block */}
-                <div className="relative z-10 mt-12 sm:mt-16">
-                  <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2.5 max-w-[30rem] text-sm text-white/65 leading-relaxed font-normal">
-                    {project.description}
-                  </p>
+                <p className="mt-2 text-sm text-white/65 leading-relaxed">
+                  {activeProject.description}
+                </p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex border border-white/20 rounded-full py-1 px-3 text-xs sm:text-sm text-white/90 bg-white/[0.04] font-normal"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                {/* Tech Stack Pills */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {activeProject.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex border border-white/15 rounded-full py-0.5 px-2.5 text-xs text-white/85 bg-white/[0.05]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+              </div>
+            </div>
+
+            {/* Live Link CTA or Internal Badge */}
+            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              {activeProject.href ? (
+                <PillButton
+                  variant="light"
+                  arrow="up-right"
+                  href={activeProject.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit {activeProject.domainLabel}
+                </PillButton>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/70">
+                  <span className="w-2 h-2 rounded-full bg-[#cf8047]" />
+                  Internal Enterprise Platform
+                </span>
+              )}
+            </div>
+          </article>
+        </div>
+
+        {/* Centered Quick Project Selector Pills */}
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {projects.map((p, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={p.title}
+                type="button"
+                onClick={() => handleSelectProject(idx)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                    : "border-[#e6e5e2] bg-[#f1f0ee]/70 text-[#111111]/75 hover:border-[#111111]/30 hover:text-[#111111]"
+                }`}
+              >
+                <span
+                  className={
+                    isActive ? "text-[#cf8047]" : "text-[#111111]/40"
+                  }
+                >
+                  0{idx + 1}
+                </span>
+                <span>{p.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

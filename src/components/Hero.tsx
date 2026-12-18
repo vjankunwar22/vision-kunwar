@@ -23,9 +23,9 @@ const partners = [
   "TechAxis",
   "Himalayan IT",
   "HIDCL",
-  "e-booking.com",
+  "eBooking Nepal",
   "JobAxle",
-  "RemotelyLearn",
+  "Everest Edu",
 ];
 
 export function Hero({ ready, onOpenContact }: HeroProps) {
