@@ -168,14 +168,14 @@ export function Portfolio() {
         {/* Rotunda Carousel + Active Project Spotlight (exact equal width & locked height) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Left: Spinning Rotunda Carousel */}
-          <div className="relative flex flex-col rounded-[2rem] border border-[#e6e5e2] bg-[#f7f6f4] overflow-hidden h-[24rem] sm:h-[30rem] lg:h-[38rem]">
+          <div className="relative flex flex-col rounded-[2rem] border border-[#e6e5e2] bg-[#f7f6f4] overflow-hidden h-[24rem] sm:h-[30rem] lg:h-[40rem]">
             <RotundaCarousel
               items={rotundaItems}
               onActiveChange={handleActiveChange}
               seekRequest={seekRequest}
-              radius={205}
-              maxSize={186}
-              minSize={80}
+              radius={210}
+              maxSize={190}
+              minSize={82}
               taper={1.35}
               focusAngle={180}
               minOpacity={0.62}
@@ -207,59 +207,57 @@ export function Portfolio() {
           </div>
 
           {/* Right: Active Project Spotlight Card (locked to exact same height as carousel) */}
-          <article className="flex flex-col justify-between rounded-[2rem] bg-[#0a0a0a] p-5 sm:p-6 text-white shadow-2xl ring-1 ring-white/10 lg:h-[38rem]">
-            <div>
-              {/* Crisp 16:9 Live Previews (pre-mounted crossfade — zero flash when switching) */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.15rem] bg-[#161616] ring-1 ring-white/10">
-                {projects.map((p, idx) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={p.title}
-                    src={p.image}
-                    alt={`${p.title} website preview`}
-                    aria-hidden={idx !== activeIndex}
-                    className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
-                      idx === activeIndex
-                        ? "opacity-100"
-                        : "opacity-0 pointer-events-none"
-                    }`}
-                  />
-                ))}
+          <article className="flex flex-col overflow-hidden rounded-[2rem] bg-[#0a0a0a] p-5 sm:p-6 text-white shadow-2xl ring-1 ring-white/10 lg:h-[40rem]">
+            {/* Crisp Live Previews (fills remaining height cleanly — never pushes CTA outside) */}
+            <div className="relative aspect-[16/9] lg:aspect-auto lg:flex-1 min-h-[13rem] w-full overflow-hidden rounded-[1.15rem] bg-[#161616] ring-1 ring-white/10">
+              {projects.map((p, idx) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={p.title}
+                  src={p.image}
+                  alt={`${p.title} website preview`}
+                  aria-hidden={idx !== activeIndex}
+                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${
+                    idx === activeIndex
+                      ? "opacity-100"
+                      : "opacity-0 pointer-events-none"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Project Info */}
+            <div className="mt-5 shrink-0">
+              <div className="flex items-center justify-between gap-3 text-[0.7rem] font-medium uppercase tracking-wider text-[#cf8047]">
+                <span>{activeProject.category}</span>
+                <span className="font-mono text-white/40 shrink-0">
+                  0{activeIndex + 1} / 0{projects.length}
+                </span>
               </div>
 
-              {/* Project Info */}
-              <div className="mt-5">
-                <div className="flex items-center justify-between gap-3 text-[0.7rem] font-medium uppercase tracking-wider text-[#cf8047]">
-                  <span>{activeProject.category}</span>
-                  <span className="font-mono text-white/40 shrink-0">
-                    0{activeIndex + 1} / 0{projects.length}
+              <h3 className="mt-1.5 text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-white">
+                {activeProject.title}
+              </h3>
+
+              <p className="mt-2 text-sm text-white/65 leading-relaxed line-clamp-2 min-h-[2.75rem]">
+                {activeProject.description}
+              </p>
+
+              {/* Tech Stack Pills */}
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {activeProject.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex border border-white/15 rounded-full py-0.5 px-2.5 text-xs text-white/85 bg-white/[0.05]"
+                  >
+                    {tag}
                   </span>
-                </div>
-
-                <h3 className="mt-1.5 text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-white">
-                  {activeProject.title}
-                </h3>
-
-                <p className="mt-2 text-sm text-white/65 leading-relaxed line-clamp-3 min-h-[3.9rem]">
-                  {activeProject.description}
-                </p>
-
-                {/* Tech Stack Pills */}
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {activeProject.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex border border-white/15 rounded-full py-0.5 px-2.5 text-xs text-white/85 bg-white/[0.05]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                ))}
               </div>
             </div>
 
-            {/* Live Link CTA or Internal Badge (locked h-12 so switching projects never shifts layout) */}
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            {/* Live Link CTA or Internal Badge (locked h-12 inside card) */}
+            <div className="mt-4 pt-4 shrink-0 border-t border-white/10 flex items-center justify-between gap-3">
               <div className="h-12 flex items-center">
                 {activeProject.href ? (
                   <PillButton
